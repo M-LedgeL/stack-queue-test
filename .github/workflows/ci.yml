@@ -1,0 +1,14 @@
+name: CI
+on:
+  pull_request:
+  merge_group:
+  push:
+    branches: [main]
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: wait
+        run: sleep ${{ vars.DELAY || 20 }}
+      - name: record
+        run: echo "event=${{ github.event_name }} sha=${{ github.sha }} before=${{ github.event.before }}"
